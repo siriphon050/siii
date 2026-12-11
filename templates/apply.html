@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>สมัครงานกับเรา</h1>
+  <p class="sub">กรอกข้อมูลด้านล่าง ทีมงานจะติดต่อกลับภายใน 7 วันทำการ</p>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash">{{ msg }}</div>{% endfor %}
+  <form method="post">
+    <label>ชื่อ-นามสกุล *</label>
+    <input name="full_name" value="{{ form.get('full_name','') }}" required>
+    <div class="row">
+      <div><label>อีเมล *</label><input type="email" name="email" value="{{ form.get('email','') }}" required></div>
+      <div><label>เบอร์โทร *</label><input name="phone" value="{{ form.get('phone','') }}" placeholder="0812345678" required></div>
+    </div>
+    <label>ตำแหน่งที่สมัคร *</label>
+    <select name="position" required>
+      <option value="">-- เลือกตำแหน่ง --</option>
+      {% for p in positions %}<option {{ 'selected' if form.get('position')==p }}>{{ p }}</option>{% endfor %}
+    </select>
+    <div class="row">
+      <div><label>ประสบการณ์ (ปี) *</label><input type="number" min="0" max="50" name="experience" value="{{ form.get('experience','') }}" required></div>
+      <div><label>เงินเดือนที่คาดหวัง (บาท)</label><input type="number" min="0" name="expected_salary" value="{{ form.get('expected_salary','') }}"></div>
+    </div>
+    <label>แนะนำตัว / เหตุผลที่สนใจ</label>
+    <textarea name="cover_letter" rows="5">{{ form.get('cover_letter','') }}</textarea>
+    <p><button type="submit">ส่งใบสมัคร</button></p>
+  </form>
+</div>
+{% endblock %}

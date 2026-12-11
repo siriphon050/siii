@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block wrapcls %}wide{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>ใบสมัครทั้งหมด ({{ rows|length }})</h1>
+  <form method="get" style="display:flex;gap:8px;margin:12px 0">
+    <input name="q" value="{{ q }}" placeholder="ค้นหาชื่อ / ตำแหน่ง / อีเมล">
+    <button class="small">ค้นหา</button>
+  </form>
+  <div class="scroll"><table>
+    <tr><th>วันที่</th><th>ชื่อ</th><th>ติดต่อ</th><th>ตำแหน่ง</th><th>ปสก.</th><th>เงินเดือน</th><th>สถานะ</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.created_at }}</td>
+      <td><strong>{{ r.full_name }}</strong>{% if r.cover_letter %}<br><span class="hint">{{ r.cover_letter[:80] }}{% if r.cover_letter|length>80 %}…{% endif %}</span>{% endif %}</td>
+      <td>{{ r.email }}<br>{{ r.phone }}</td>
+      <td>{{ r.position }}</td><td>{{ r.experience }} ปี</td>
+      <td>{{ '{:,}'.format(r.expected_salary) if r.expected_salary else '-' }}</td>
+      <td><form method="post" action="{{ url_for('set_status', app_id=r.id) }}">
+        <select name="status" onchange="this.form.submit()">
+          {% for s in ['ใหม่','นัดสัมภาษณ์','รับเข้าทำงาน','ไม่ผ่าน'] %}<option {{ 'selected' if r.status==s }}>{{ s }}</option>{% endfor %}
+        </select></form></td>
+    </tr>
+    {% else %}<tr><td colspan="7" class="hint">ยังไม่มีใบสมัคร</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}

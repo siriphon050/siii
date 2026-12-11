@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}สมัครงาน{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--brand:#2563eb;--border:#d1d5db;--err:#b91c1c;--errbg:#fee2e2}
+  @media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--brand:#3b82f6;--border:#374151;--err:#fecaca;--errbg:#7f1d1d}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 16px}
+  .wrap.wide{max-width:1100px}
+  .card{background:var(--card);border-radius:14px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+  h1{margin:0 0 4px;font-size:1.6rem} .sub{color:var(--muted);margin:0 0 20px}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--card);color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  button,.btn{background:var(--brand);color:#fff;border:0;padding:12px 22px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .flash{background:var(--errbg);color:var(--err);padding:10px 14px;border-radius:8px;margin-bottom:8px}
+  .hint{color:var(--muted);font-size:.85rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  .scroll{overflow-x:auto}
+  .small{padding:6px 10px;font-size:.85rem}
+</style>
+</head>
+<body><div class="wrap {% block wrapcls %}{% endblock %}">{% block content %}{% endblock %}</div></body>
+</html>
